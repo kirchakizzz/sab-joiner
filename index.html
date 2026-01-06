@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Quick Joiner</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0;
+            background: #0f0f0f; 
+            color: #ffffff; 
+        }
+        .container {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 320px;
+        }
+        input { 
+            width: 100%;
+            padding: 12px; 
+            margin: 15px 0; 
+            border-radius: 6px; 
+            border: 1px solid #333; 
+            background: #2a2a2a;
+            color: white;
+            box-sizing: border-box;
+        }
+        button { 
+            width: 100%;
+            padding: 12px; 
+            border-radius: 6px; 
+            border: none; 
+            background: #0084ff; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #0066cc; }
+        .info { font-size: 0.8rem; color: #888; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Roblox Joiner</h2>
+        <p class="info">Target Place: 109983668079237</p>
+        
+        <input type="text" id="jobId" placeholder="Paste Job ID here...">
+        <button onclick="joinGame()">Launch Roblox</button>
+        
+        <p class="info" id="status"></p>
+    </div>
+
+    <script>
+        const PLACE_ID = "109983668079237";
+
+        function joinGame() {
+            const jobId = document.getElementById('jobId').value.trim();
+            const status = document.getElementById('status');
+            
+            if (jobId) {
+                status.innerText = "Launching...";
+                status.style.color = "#00ff00";
+                
+                // The magic URL protocol
+                window.location.href = `roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${jobId}`;
+            } else {
+                status.innerText = "Please paste a Job ID!";
+                status.style.color = "#ff4444";
+            }
+        }
+    </script>
+</body>
+</html>
